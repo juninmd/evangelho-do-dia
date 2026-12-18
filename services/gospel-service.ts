@@ -124,7 +124,30 @@ export const getGospelOfTheDay = async (): Promise<Gospel> => {
   return getGospelByOffset(0);
 };
 
+// Calendar-day offset from today for a saved favorite YYYY-MM-DD, ignoring UTC shifts.
+export const getDayOffsetForDate = (dateStr: string, now: Date = new Date()): number | null => {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(dateStr);
+  if (!match) return null;
+
+  const year = Number(match[1]);
+  const month = Number(match[2]);
+  const day = Number(match[3]);
+  const targetUtc = Date.UTC(year, month - 1, day);
+  const target = new Date(targetUtc);
+  if (
+    target.getUTCFullYear() !== year ||
+    target.getUTCMonth() !== month - 1 ||
+    target.getUTCDate() !== day
+  ) {
+    return null;
+  }
+
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  return Math.round((targetUtc - todayUtc) / 86400000);
+};
+
 export default {
   getGospelOfTheDay,
   getGospelByOffset,
+  getDayOffsetForDate,
 };

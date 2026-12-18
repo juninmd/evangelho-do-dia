@@ -108,11 +108,13 @@ export const StorageService = {
     }
   },
 
-  async setResolutionDone(date: string, done: boolean): Promise<void> {
+  async setResolutionDone(date: string, done: boolean): Promise<boolean> {
     try {
       await AsyncStorage.setItem(`${STORAGE_KEYS.RESOLUTION_PREFIX}${date}`, done ? 'true' : 'false');
+      return true;
     } catch (e) {
       console.warn('Erro ao salvar resolução:', e);
+      return false;
     }
   },
 };

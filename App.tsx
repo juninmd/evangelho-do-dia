@@ -15,7 +15,7 @@ import { StatusBar } from 'expo-status-bar';
 import { Ionicons } from '@expo/vector-icons';
 import { darkTheme, lightTheme, ThemeColors } from './theme';
 import { FavoriteItem, FontSizeLevel, Gospel, TabType } from './types/gospel';
-import { getGospelByOffset } from './services/gospel-service';
+import { getDayOffsetForDate, getGospelByOffset } from './services/gospel-service';
 import { StorageService } from './services/storage-service';
 import { SpeechService } from './services/speech-service';
 
@@ -139,12 +139,28 @@ export default function App() {
     if (!gospel) return;
     const nextVal = !isResolutionDone;
     setIsResolutionDone(nextVal);
-    await StorageService.setResolutionDone(gospel.date, nextVal);
+    const ok = await StorageService.setResolutionDone(gospel.date, nextVal);
+    if (!ok) {
+      setIsResolutionDone(!nextVal);
+      showToast('Não foi possível salvar o propósito');
+      return;
+    }
     showToast(
       nextVal
         ? 'Graças a Deus! Propósito cumprido hoje ✨'
         : 'Propósito desmarcado'
     );
+  };
+
+  const handleSelectFavorite = (item: FavoriteItem) => {
+    const offset = getDayOffsetForDate(item.date);
+    if (offset === null) {
+      showToast('Não foi possível abrir esta passagem');
+      return;
+    }
+    setDayOffset(offset);
+    setCurrentTab('gospel');
+    showToast(`Visualizando ${item.reference}`);
   };
 
   // Áudio
@@ -347,6 +363,7 @@ export default function App() {
               {/* Tab Views */}
               {currentTab === 'gospel' && gospel && (
                 <ReadingView
+                  key={gospel.id}
                   gospel={gospel}
                   theme={theme}
                   fontSize={fontSize}
@@ -385,10 +402,7 @@ export default function App() {
                 <FavoritesView
                   favorites={favorites}
                   theme={theme}
-                  onSelectFavorite={(item) => {
-                    setCurrentTab('gospel');
-                    showToast(`Visualizando ${item.reference}`);
-                  }}
+                  onSelectFavorite={handleSelectFavorite}
                   onRemoveFavorite={async (item) => {
                     const result = await StorageService.toggleFavorite(item);
                     if (!result.ok) {
