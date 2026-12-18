@@ -12,9 +12,36 @@ const TELEGRAM_CHAT_ID = process.env.TELEGRAM_CHAT_ID;
 
 // Telegram rejects messages above 4096 characters ("message is too long").
 const TELEGRAM_MAX_LENGTH = 4096;
+const MAX_GOSPEL_AGE_MS = 24 * 60 * 60 * 1000;
 
 // Scraped text may contain Markdown markers; an unpaired one makes Telegram reject the message.
-const escapeMarkdown = (text) => String(text).replace(/([_*`\[])/g, '\\$1');
+const escapeMarkdown = (text) => String(text).replace(/([_*`\[\]])/g, '\\$1');
+
+/**
+ * Reject missing, failed or stale scraper output before touching Telegram.
+ */
+function validateGospelData(gospel) {
+  if (!gospel || typeof gospel !== 'object' || Array.isArray(gospel)) {
+    throw new Error('Gospel data is invalid');
+  }
+  if (gospel.error) {
+    throw new Error(`Gospel data contains an error: ${gospel.error}`);
+  }
+  if (typeof gospel.text !== 'string' || !gospel.text.trim()) {
+    throw new Error('Gospel data has no text');
+  }
+  if (!gospel.scrapedAt) {
+    throw new Error('Gospel data is missing scrapedAt');
+  }
+
+  const scrapedAt = Date.parse(gospel.scrapedAt);
+  if (Number.isNaN(scrapedAt)) {
+    throw new Error('Gospel data has an invalid scrapedAt');
+  }
+  if (Date.now() - scrapedAt > MAX_GOSPEL_AGE_MS) {
+    throw new Error('Gospel data is stale');
+  }
+}
 
 /**
  * Format the gospel message for Telegram
@@ -97,6 +124,7 @@ async function sendToTelegram() {
     }
 
     const gospelData = JSON.parse(fs.readFileSync(gospelPath, 'utf8'));
+    validateGospelData(gospelData);
     
     // Format and send message
     const message = formatGospelMessage(gospelData);
@@ -122,10 +150,9 @@ if (require.main === module) {
       console.log('Telegram notification sent!');
       process.exit(0);
     })
-    .catch((error) => {
-      console.error('Failed to send Telegram notification:', error);
+    .catch(() => {
       process.exit(1);
     });
 }
 
-module.exports = { sendToTelegram, formatGospelMessage };
+module.exports = { sendToTelegram, formatGospelMessage, validateGospelData };

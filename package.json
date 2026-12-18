@@ -7,6 +7,9 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "build": "expo export --platform web",
+    "typecheck": "tsc --noEmit",
+    "test": "tsc --noEmit && node --test tests/*.test.js",
     "scrape": "node scripts/scrape-gospel.js",
     "send-telegram": "node scripts/send-telegram.js"
   },
