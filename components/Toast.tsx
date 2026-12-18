@@ -48,6 +48,8 @@ export const Toast: React.FC<Props> = ({ message, theme, onDismiss }) => {
         },
       ]}
       pointerEvents="none"
+      accessibilityLiveRegion="polite"
+      accessibilityRole="alert"
     >
       <View
         style={[

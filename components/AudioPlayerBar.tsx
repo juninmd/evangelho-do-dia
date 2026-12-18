@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, Platform, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { ThemeColors } from '../theme';
@@ -21,42 +21,43 @@ export const AudioPlayerBar: React.FC<Props> = ({
   onStop,
   onChangeRate,
 }) => {
-  const bar1 = useRef(new Animated.Value(6)).current;
-  const bar2 = useRef(new Animated.Value(14)).current;
-  const bar3 = useRef(new Animated.Value(8)).current;
-  const bar4 = useRef(new Animated.Value(16)).current;
+  const bar1 = useRef(new Animated.Value(0.25)).current;
+  const bar2 = useRef(new Animated.Value(0.58)).current;
+  const bar3 = useRef(new Animated.Value(0.33)).current;
+  const bar4 = useRef(new Animated.Value(0.67)).current;
 
   useEffect(() => {
+    const useNativeDriver = Platform.OS !== 'web';
     let animLoop: Animated.CompositeAnimation | null = null;
 
     if (isPlaying) {
       animLoop = Animated.loop(
         Animated.parallel([
           Animated.sequence([
-            Animated.timing(bar1, { toValue: 18, duration: 250, useNativeDriver: false }),
-            Animated.timing(bar1, { toValue: 4, duration: 250, useNativeDriver: false }),
+            Animated.timing(bar1, { toValue: 0.75, duration: 250, useNativeDriver }),
+            Animated.timing(bar1, { toValue: 0.17, duration: 250, useNativeDriver }),
           ]),
           Animated.sequence([
-            Animated.timing(bar2, { toValue: 6, duration: 200, useNativeDriver: false }),
-            Animated.timing(bar2, { toValue: 22, duration: 200, useNativeDriver: false }),
+            Animated.timing(bar2, { toValue: 0.25, duration: 200, useNativeDriver }),
+            Animated.timing(bar2, { toValue: 0.92, duration: 200, useNativeDriver }),
           ]),
           Animated.sequence([
-            Animated.timing(bar3, { toValue: 24, duration: 300, useNativeDriver: false }),
-            Animated.timing(bar3, { toValue: 8, duration: 300, useNativeDriver: false }),
+            Animated.timing(bar3, { toValue: 1, duration: 300, useNativeDriver }),
+            Animated.timing(bar3, { toValue: 0.33, duration: 300, useNativeDriver }),
           ]),
           Animated.sequence([
-            Animated.timing(bar4, { toValue: 5, duration: 220, useNativeDriver: false }),
-            Animated.timing(bar4, { toValue: 20, duration: 220, useNativeDriver: false }),
+            Animated.timing(bar4, { toValue: 0.21, duration: 220, useNativeDriver }),
+            Animated.timing(bar4, { toValue: 0.83, duration: 220, useNativeDriver }),
           ]),
         ])
       );
       animLoop.start();
     } else {
       Animated.parallel([
-        Animated.timing(bar1, { toValue: 6, duration: 200, useNativeDriver: false }),
-        Animated.timing(bar2, { toValue: 10, duration: 200, useNativeDriver: false }),
-        Animated.timing(bar3, { toValue: 6, duration: 200, useNativeDriver: false }),
-        Animated.timing(bar4, { toValue: 10, duration: 200, useNativeDriver: false }),
+        Animated.timing(bar1, { toValue: 0.25, duration: 200, useNativeDriver }),
+        Animated.timing(bar2, { toValue: 0.42, duration: 200, useNativeDriver }),
+        Animated.timing(bar3, { toValue: 0.25, duration: 200, useNativeDriver }),
+        Animated.timing(bar4, { toValue: 0.42, duration: 200, useNativeDriver }),
       ]).start();
     }
 
@@ -77,7 +78,13 @@ export const AudioPlayerBar: React.FC<Props> = ({
       ]}
     >
       <View style={styles.leftSection}>
-        <TouchableOpacity onPress={onTogglePlay} style={styles.playButtonWrapper} activeOpacity={0.8}>
+        <TouchableOpacity
+          onPress={onTogglePlay}
+          style={styles.playButtonWrapper}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel={isPlaying ? 'Pausar narração' : 'Ouvir Evangelho'}
+        >
           <LinearGradient
             colors={theme.goldGradient}
             start={{ x: 0, y: 0 }}
@@ -87,7 +94,7 @@ export const AudioPlayerBar: React.FC<Props> = ({
             <Ionicons
               name={isPlaying ? 'pause' : 'play'}
               size={18}
-              color="#FFFFFF"
+              color={theme.onGold}
               style={isPlaying ? {} : { marginLeft: 2 }}
             />
           </LinearGradient>
@@ -105,18 +112,39 @@ export const AudioPlayerBar: React.FC<Props> = ({
 
       <View style={styles.rightSection}>
         {/* Animated sound wave bars */}
-        <View style={styles.soundWaveWrapper}>
-          <Animated.View style={[styles.waveBar, { height: bar1, backgroundColor: theme.gold }]} />
-          <Animated.View style={[styles.waveBar, { height: bar2, backgroundColor: theme.gold }]} />
-          <Animated.View style={[styles.waveBar, { height: bar3, backgroundColor: theme.gold }]} />
-          <Animated.View style={[styles.waveBar, { height: bar4, backgroundColor: theme.gold }]} />
+        <View style={styles.soundWaveWrapper} accessible={false}>
+          <Animated.View
+            style={[
+              styles.waveBar,
+              { backgroundColor: theme.gold, transform: [{ scaleY: bar1 }] },
+            ]}
+          />
+          <Animated.View
+            style={[
+              styles.waveBar,
+              { backgroundColor: theme.gold, transform: [{ scaleY: bar2 }] },
+            ]}
+          />
+          <Animated.View
+            style={[
+              styles.waveBar,
+              { backgroundColor: theme.gold, transform: [{ scaleY: bar3 }] },
+            ]}
+          />
+          <Animated.View
+            style={[
+              styles.waveBar,
+              { backgroundColor: theme.gold, transform: [{ scaleY: bar4 }] },
+            ]}
+          />
         </View>
 
         {/* Speed toggle */}
         <TouchableOpacity
           onPress={onChangeRate}
           style={[styles.chipButton, { backgroundColor: theme.surfaceVariant }]}
-          accessibilityLabel="Alterar velocidade do áudio"
+          accessibilityRole="button"
+          accessibilityLabel={`Alterar velocidade do áudio, atual ${rate}x`}
         >
           <Text style={[styles.chipText, { color: theme.textPrimary }]}>{rate}x</Text>
         </TouchableOpacity>
@@ -125,7 +153,9 @@ export const AudioPlayerBar: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onStop}
             style={[styles.stopButton, { backgroundColor: theme.errorBackground }]}
+            accessibilityRole="button"
             accessibilityLabel="Interromper áudio"
+            hitSlop={10}
           >
             <Ionicons name="stop" size={14} color={theme.error} />
           </TouchableOpacity>
@@ -198,11 +228,16 @@ const styles = StyleSheet.create({
   },
   waveBar: {
     width: 3,
+    height: 24,
     borderRadius: 2,
   },
   chipButton: {
     paddingHorizontal: 8,
     paddingVertical: 5,
+    minWidth: 44,
+    minHeight: 44,
+    justifyContent: 'center',
+    alignItems: 'center',
     borderRadius: 12,
   },
   chipText: {
