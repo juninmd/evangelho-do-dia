@@ -163,17 +163,22 @@ export const ReadingView: React.FC<Props> = ({
               },
             ]}
             activeOpacity={0.8}
+            accessibilityRole="button"
+            accessibilityState={{ selected: respondedAmen }}
+            accessibilityLabel={
+              respondedAmen ? 'Resposta litúrgica marcada' : 'Responder Glória a vós, Senhor'
+            }
           >
             <Ionicons
               name={respondedAmen ? 'checkmark-done-circle' : 'hand-right-outline'}
               size={18}
-              color={respondedAmen ? '#FFFFFF' : theme.goldDark}
+              color={respondedAmen ? theme.onGold : theme.goldDark}
               style={styles.dialogueIcon}
             />
             <Text
               style={[
                 styles.dialogueResponseText,
-                { color: respondedAmen ? '#FFFFFF' : theme.textGold },
+                { color: respondedAmen ? theme.onGold : theme.textGold },
               ]}
             >
               {respondedAmen ? 'Glória a vós, Senhor! (Amém 🙏)' : '— Glória a vós, Senhor.'}
@@ -191,17 +196,18 @@ export const ReadingView: React.FC<Props> = ({
                 backgroundColor: isPlayingAudio ? theme.gold : theme.surfaceVariant,
               },
             ]}
+            accessibilityRole="button"
             accessibilityLabel="Ouvir Evangelho"
           >
             <Ionicons
               name={isPlayingAudio ? 'volume-high' : 'volume-medium-outline'}
               size={18}
-              color={isPlayingAudio ? '#FFFFFF' : theme.textPrimary}
+              color={isPlayingAudio ? theme.onGold : theme.textPrimary}
             />
             <Text
               style={[
                 styles.toolButtonText,
-                { color: isPlayingAudio ? '#FFFFFF' : theme.textPrimary },
+                { color: isPlayingAudio ? theme.onGold : theme.textPrimary },
               ]}
             >
               {isPlayingAudio ? 'Ouvindo' : 'Ouvir'}
@@ -218,6 +224,7 @@ export const ReadingView: React.FC<Props> = ({
                 borderWidth: isFavorite ? 1 : 0,
               },
             ]}
+            accessibilityRole="button"
             accessibilityLabel="Favoritar leitura"
           >
             <Ionicons
@@ -238,6 +245,7 @@ export const ReadingView: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onCopyGospel}
             style={[styles.toolButton, { backgroundColor: theme.surfaceVariant }]}
+            accessibilityRole="button"
             accessibilityLabel="Copiar Evangelho completo"
           >
             <Ionicons name="copy-outline" size={18} color={theme.textPrimary} />
@@ -247,6 +255,7 @@ export const ReadingView: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onShareGospel}
             style={[styles.toolButton, { backgroundColor: theme.surfaceVariant }]}
+            accessibilityRole="button"
             accessibilityLabel="Compartilhar Evangelho"
           >
             <Ionicons name="share-social-outline" size={18} color={theme.textPrimary} />
@@ -374,6 +383,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 10,
+    minHeight: 44,
     borderRadius: 12,
     gap: 5,
   },

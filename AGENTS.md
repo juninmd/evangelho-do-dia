@@ -8,7 +8,7 @@ Evangelho do Dia: a daily Catholic Gospel reader for mobile and web, built with 
 - TypeScript with strict typing (`tsconfig.json`)
 - `expo-speech` (pt-BR narration), `@react-native-async-storage/async-storage` (preferences and favorites)
 - Node scripts: axios and cheerio (scraper), Telegram delivery (`scripts/send-telegram.js`)
-- Package manager: pnpm (`packageManager` field, `pnpm-lock.yaml`). README and CONTRIBUTING still say `npm install`
+- Package manager: pnpm (`packageManager` field, `pnpm-lock.yaml`). CONTRIBUTING still says `npm install`
 
 ## Commands
 

@@ -57,6 +57,8 @@ export const FavoritesView: React.FC<Props> = ({
             style={styles.cardMain}
             onPress={() => onSelectFavorite(item)}
             activeOpacity={0.7}
+            accessibilityRole="button"
+            accessibilityLabel={`Abrir passagem ${item.reference}, ${item.formattedDate}`}
           >
             <View style={styles.cardTop}>
               <Text style={[styles.dateText, { color: theme.gold }]}>{item.formattedDate}</Text>
@@ -78,6 +80,7 @@ export const FavoritesView: React.FC<Props> = ({
             <TouchableOpacity
               onPress={() => onShareFavorite(item)}
               style={styles.actionBtn}
+              accessibilityRole="button"
               accessibilityLabel="Partilhar passagem"
             >
               <Ionicons name="share-social-outline" size={16} color={theme.textSecondary} />
@@ -87,6 +90,7 @@ export const FavoritesView: React.FC<Props> = ({
             <TouchableOpacity
               onPress={() => onRemoveFavorite(item)}
               style={styles.actionBtn}
+              accessibilityRole="button"
               accessibilityLabel="Remover dos favoritos"
             >
               <Ionicons name="trash-outline" size={16} color={theme.error} />
@@ -187,6 +191,7 @@ const styles = StyleSheet.create({
   actionBtn: {
     flexDirection: 'row',
     alignItems: 'center',
+    minHeight: 44,
     gap: 6,
   },
   actionText: {

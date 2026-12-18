@@ -28,7 +28,12 @@ export const FontSizeModal: React.FC<Props> = ({
 }) => {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <TouchableOpacity style={styles.overlay} activeOpacity={1} onPress={onClose}>
+      <TouchableOpacity
+        style={styles.overlay}
+        activeOpacity={1}
+        onPress={onClose}
+        accessible={false}
+      >
         <View
           style={[
             styles.modalContent,
@@ -39,13 +44,24 @@ export const FontSizeModal: React.FC<Props> = ({
             },
           ]}
           onStartShouldSetResponder={() => true}
+          accessibilityViewIsModal
         >
           <View style={styles.header}>
             <View style={styles.headerTitleRow}>
               <Ionicons name="text-outline" size={20} color={theme.gold} style={styles.icon} />
-              <Text style={[styles.title, { color: theme.textPrimary }]}>Tamanho do Texto</Text>
+              <Text
+                style={[styles.title, { color: theme.textPrimary }]}
+                accessibilityRole="header"
+              >
+                Tamanho do Texto
+              </Text>
             </View>
-            <TouchableOpacity onPress={onClose} style={styles.closeBtn}>
+            <TouchableOpacity
+              onPress={onClose}
+              style={styles.closeBtn}
+              accessibilityRole="button"
+              accessibilityLabel="Fechar"
+            >
               <Ionicons name="close" size={20} color={theme.textMuted} />
             </TouchableOpacity>
           </View>
@@ -68,6 +84,9 @@ export const FontSizeModal: React.FC<Props> = ({
                       borderColor: isSelected ? theme.gold : theme.surfaceBorder,
                     },
                   ]}
+                  accessibilityRole="radio"
+                  accessibilityState={{ checked: isSelected }}
+                  accessibilityLabel={`${opt.label}, ${opt.sizePx} pixels`}
                 >
                   <View style={styles.optionLeft}>
                     <Text
@@ -103,8 +122,9 @@ export const FontSizeModal: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onClose}
             style={[styles.doneButton, { backgroundColor: theme.gold }]}
+            accessibilityRole="button"
           >
-            <Text style={styles.doneButtonText}>Concluído</Text>
+            <Text style={[styles.doneButtonText, { color: theme.onGold }]}>Concluído</Text>
           </TouchableOpacity>
         </View>
       </TouchableOpacity>
@@ -150,7 +170,11 @@ const styles = StyleSheet.create({
     letterSpacing: 0.3,
   },
   closeBtn: {
-    padding: 4,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   subtitle: {
     fontSize: 13,
@@ -189,7 +213,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   doneButtonText: {
-    color: '#FFFFFF',
     fontSize: 15,
     fontWeight: '700',
     letterSpacing: 0.5,

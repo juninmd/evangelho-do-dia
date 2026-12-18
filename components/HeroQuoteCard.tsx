@@ -38,8 +38,8 @@ export const HeroQuoteCard: React.FC<Props> = ({ quote, reference, theme, onCopy
               end={{ x: 1, y: 0 }}
               style={styles.goldPill}
             >
-              <Ionicons name="sparkles" size={11} color="#FFFFFF" style={styles.sparkleIcon} />
-              <Text style={styles.goldPillText}>VERSÍCULO EM DESTAQUE</Text>
+              <Ionicons name="sparkles" size={11} color={theme.onGold} style={styles.sparkleIcon} />
+              <Text style={[styles.goldPillText, { color: theme.onGold }]}>VERSÍCULO EM DESTAQUE</Text>
             </LinearGradient>
           </View>
 
@@ -47,6 +47,7 @@ export const HeroQuoteCard: React.FC<Props> = ({ quote, reference, theme, onCopy
             <TouchableOpacity
               onPress={onCopy}
               style={[styles.miniButton, { backgroundColor: theme.surfaceVariant }]}
+              accessibilityRole="button"
               accessibilityLabel="Copiar versículo"
             >
               <Ionicons name="copy-outline" size={15} color={theme.textSecondary} />
@@ -54,6 +55,7 @@ export const HeroQuoteCard: React.FC<Props> = ({ quote, reference, theme, onCopy
             <TouchableOpacity
               onPress={onShare}
               style={[styles.miniButton, { backgroundColor: theme.surfaceVariant }]}
+              accessibilityRole="button"
               accessibilityLabel="Compartilhar versículo"
             >
               <Ionicons name="share-social-outline" size={15} color={theme.textSecondary} />
@@ -110,7 +112,6 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   goldPillText: {
-    color: '#FFFFFF',
     fontSize: 10,
     fontWeight: '800',
     letterSpacing: 0.8,
@@ -120,9 +121,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   miniButton: {
-    width: 32,
-    height: 32,
-    borderRadius: 16,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     justifyContent: 'center',
     alignItems: 'center',
   },

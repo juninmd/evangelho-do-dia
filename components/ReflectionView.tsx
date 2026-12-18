@@ -53,6 +53,7 @@ export const ReflectionView: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onCopyReflection}
             style={[styles.actionBtn, { backgroundColor: theme.surfaceVariant }]}
+            accessibilityRole="button"
           >
             <Ionicons name="copy-outline" size={16} color={theme.textSecondary} />
             <Text style={[styles.actionBtnText, { color: theme.textSecondary }]}>Copiar</Text>
@@ -61,6 +62,7 @@ export const ReflectionView: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onShareReflection}
             style={[styles.actionBtn, { backgroundColor: theme.surfaceVariant }]}
+            accessibilityRole="button"
           >
             <Ionicons name="share-social-outline" size={16} color={theme.textSecondary} />
             <Text style={[styles.actionBtnText, { color: theme.textSecondary }]}>Partilhar</Text>
@@ -154,6 +156,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 14,
     paddingVertical: 8,
+    minHeight: 44,
     borderRadius: 12,
     gap: 6,
   },

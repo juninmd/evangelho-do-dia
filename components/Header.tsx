@@ -46,6 +46,7 @@ export const Header: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onOpenFontSize}
             style={[styles.headerBtn, { backgroundColor: theme.surfaceVariant }]}
+            accessibilityRole="button"
             accessibilityLabel="Ajustar tamanho da fonte"
           >
             <Ionicons name="text" size={17} color={theme.textPrimary} />
@@ -54,6 +55,7 @@ export const Header: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onToggleTheme}
             style={[styles.headerBtn, { backgroundColor: theme.surfaceVariant }]}
+            accessibilityRole="button"
             accessibilityLabel={theme.isDark ? 'Mudar para tema claro' : 'Mudar para tema escuro'}
           >
             <Ionicons
@@ -84,12 +86,15 @@ export const Header: React.FC<Props> = ({
                 },
               ]}
               activeOpacity={0.8}
+              accessibilityRole="button"
+              accessibilityState={{ selected: isSelected }}
+              accessibilityLabel={`Ver leitura de ${item.label.toLowerCase()}`}
             >
               <Text
                 style={[
                   styles.dayPillText,
                   {
-                    color: isSelected ? '#FFFFFF' : theme.textSecondary,
+                    color: isSelected ? theme.onGold : theme.textSecondary,
                     fontWeight: isSelected ? '700' : '500',
                   },
                 ]}
@@ -110,6 +115,7 @@ export const Header: React.FC<Props> = ({
             borderColor: theme.surfaceBorder,
           },
         ]}
+        accessibilityRole="tablist"
       >
         {[
           { key: 'gospel' as TabType, label: 'Evangelho', icon: 'book-outline' },
@@ -136,6 +142,11 @@ export const Header: React.FC<Props> = ({
                 },
               ]}
               activeOpacity={0.7}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: isActive }}
+              accessibilityLabel={
+                tab.badge && tab.badge > 0 ? `${tab.label}, ${tab.badge} salvos` : tab.label
+              }
             >
               <View style={styles.tabIconWrapper}>
                 <Ionicons
@@ -145,7 +156,9 @@ export const Header: React.FC<Props> = ({
                 />
                 {tab.badge && tab.badge > 0 ? (
                   <View style={[styles.badgeCount, { backgroundColor: theme.gold }]}>
-                    <Text style={styles.badgeCountText}>{tab.badge}</Text>
+                    <Text style={[styles.badgeCountText, { color: theme.onGold }]}>
+                      {tab.badge}
+                    </Text>
                   </View>
                 ) : null}
               </View>
@@ -211,9 +224,9 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   headerBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 44,
+    height: 44,
+    borderRadius: 22,
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -226,7 +239,9 @@ const styles = StyleSheet.create({
   dayPill: {
     paddingHorizontal: 18,
     paddingVertical: 7,
-    borderRadius: 20,
+    borderRadius: 22,
+    minHeight: 44,
+    justifyContent: 'center',
   },
   dayPillText: {
     fontSize: 13,
@@ -243,6 +258,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 12,
+    minHeight: 44,
     gap: 6,
   },
   tabIconWrapper: {
@@ -260,7 +276,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 3,
   },
   badgeCountText: {
-    color: '#FFFFFF',
     fontSize: 9,
     fontWeight: '800',
   },

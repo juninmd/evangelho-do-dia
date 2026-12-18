@@ -52,6 +52,7 @@ export const PrayerPurposeView: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onCopyPrayer}
             style={[styles.btn, { backgroundColor: theme.surfaceVariant }]}
+            accessibilityRole="button"
           >
             <Ionicons name="copy-outline" size={15} color={theme.textSecondary} />
             <Text style={[styles.btnText, { color: theme.textSecondary }]}>Copiar Oração</Text>
@@ -60,6 +61,7 @@ export const PrayerPurposeView: React.FC<Props> = ({
           <TouchableOpacity
             onPress={onSharePrayer}
             style={[styles.btn, { backgroundColor: theme.surfaceVariant }]}
+            accessibilityRole="button"
           >
             <Ionicons name="share-social-outline" size={15} color={theme.textSecondary} />
             <Text style={[styles.btnText, { color: theme.textSecondary }]}>Partilhar</Text>
@@ -91,7 +93,7 @@ export const PrayerPurposeView: React.FC<Props> = ({
             <Ionicons
               name={isResolutionDone ? 'checkmark-done' : 'leaf-outline'}
               size={18}
-              color={isResolutionDone ? '#FFFFFF' : theme.gold}
+              color={isResolutionDone ? theme.onSuccess : theme.gold}
             />
           </View>
           <View style={styles.headerCol}>
@@ -120,14 +122,26 @@ export const PrayerPurposeView: React.FC<Props> = ({
             },
           ]}
           activeOpacity={0.8}
+          accessibilityRole="checkbox"
+          accessibilityState={{ checked: isResolutionDone }}
+          accessibilityLabel={
+            isResolutionDone
+              ? 'Propósito cumprido hoje. Desmarcar.'
+              : 'Marcar propósito como cumprido hoje'
+          }
         >
           <Ionicons
             name={isResolutionDone ? 'checkmark-circle' : 'ellipse-outline'}
             size={20}
-            color="#FFFFFF"
+            color={isResolutionDone ? theme.onSuccess : theme.onGold}
             style={{ marginRight: 8 }}
           />
-          <Text style={styles.checkButtonText}>
+          <Text
+            style={[
+              styles.checkButtonText,
+              { color: isResolutionDone ? theme.onSuccess : theme.onGold },
+            ]}
+          >
             {isResolutionDone ? 'Cumprido com a graça de Deus! ✨' : 'Marcar como cumprido hoje'}
           </Text>
         </TouchableOpacity>
@@ -230,7 +244,6 @@ const styles = StyleSheet.create({
     borderRadius: 14,
   },
   checkButtonText: {
-    color: '#FFFFFF',
     fontSize: 14,
     fontWeight: '700',
   },

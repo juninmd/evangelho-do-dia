@@ -19,6 +19,8 @@ export interface ThemeColors {
   goldDark: string;
   goldGradient: [string, string, string];
   cardGradient: [string, string];
+  onGold: string;
+  onSuccess: string;
   
   textPrimary: string;
   textSecondary: string;
@@ -56,16 +58,18 @@ export const lightTheme: ThemeColors = {
   primaryLight: '#A32930',
   primaryDark: '#540F13',
 
-  gold: '#B8860B', // Ouro divino
+  gold: '#8C6504', // Ouro divino (contraste >= 4.5:1 sobre claro)
   goldLight: '#F5E6BE',
-  goldDark: '#8C6504',
-  goldGradient: ['#E6C268', '#C59A27', '#996F12'],
+  goldDark: '#6F4F00',
+  goldGradient: ['#8C6504', '#7A5805', '#5F4303'],
   cardGradient: ['#FFFFFF', '#FAF7F2'],
+  onGold: '#FFFFFF',
+  onSuccess: '#FFFFFF',
 
   textPrimary: '#1E1916',
   textSecondary: '#5C544E',
-  textMuted: '#938981',
-  textGold: '#946B12',
+  textMuted: '#6A6159',
+  textGold: '#7C580A',
 
   accentSoft: '#F6EFE2',
   quoteBackground: '#F7F3EB',
@@ -131,12 +135,14 @@ export const darkTheme: ThemeColors = {
   gold: '#E5C07B',
   goldLight: '#FFF2CE',
   goldDark: '#C99E47',
-  goldGradient: ['#F7D788', '#DEAE43', '#A87A18'],
+  goldGradient: ['#F7D788', '#E2B649', '#B8881F'],
   cardGradient: ['#171F2C', '#111722'],
+  onGold: '#231A06',
+  onSuccess: '#0B1F0F',
 
   textPrimary: '#F6F4F0',
   textSecondary: '#BCB5A8',
-  textMuted: '#7F786C',
+  textMuted: '#A39B8E',
   textGold: '#F3CF7A',
 
   accentSoft: '#231F17',
